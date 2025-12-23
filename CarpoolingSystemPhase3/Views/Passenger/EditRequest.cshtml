@@ -1,0 +1,17 @@
+﻿@model CarpoolingSystemPhase3.Models.RideRequest
+
+<h2>Edit Request</h2>
+
+<form asp-action="EditRequest" method="post">
+    <input type="hidden" asp-for="RequestId" />
+    <input type="hidden" asp-for="PassengerId" />
+
+    <div class="mb-3">
+        <label>Status</label>
+        <input asp-for="Status" class="form-control" required />
+    </div>
+
+    <button class="btn btn-warning">Update</button>
+    <a asp-action="MyRequests" asp-route-passengerId="@Model.PassengerId"
+       class="btn btn-secondary">Cancel</a>
+</form>

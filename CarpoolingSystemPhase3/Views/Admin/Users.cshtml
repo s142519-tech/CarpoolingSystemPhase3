@@ -1,0 +1,45 @@
+﻿@model List<CarpoolingSystemPhase3.Models.User>
+
+@{
+    ViewData["Title"] = "Users";
+}
+
+<h2>Users</h2>
+
+<form method="get" asp-action="Users" class="row g-3 mb-4">
+    <div class="col-auto">
+        <input type="text" name="keyword" value="@Context.Request.Query["keyword"]"
+               class="form-control" placeholder="Search name or email" />
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-primary">Search</button>
+    </div>
+    <div class="col-auto">
+        <a asp-action="CreateUser" class="btn btn-success">Add New User</a>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Date Created</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.FullName</td>
+                <td>@u.Email</td>
+                <td>@u.CreatedAt</td>
+                <td>
+                    <a asp-action="EditUser" asp-route-id="@u.UserId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="DeleteUser" asp-route-id="@u.UserId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,65 @@
+﻿@model CarpoolingSystemPhase3.ViewModels.RideSearchVM
+
+<h2>Search Rides</h2>
+
+<form method="get" asp-action="Search" class="row g-3 mb-3">
+
+    <div class="col-md-3">
+        <label>From</label>
+        <input asp-for="FromLocation" class="form-control" />
+    </div>
+
+    <div class="col-md-3">
+        <label>To</label>
+        <input asp-for="ToLocation" class="form-control" />
+    </div>
+
+    <div class="col-md-3">
+        <label>Date</label>
+        <input asp-for="RideDate" type="date" class="form-control" />
+    </div>
+
+    <div class="col-md-3">
+        <br />
+        <button class="btn btn-primary mt-2">Search</button>
+    </div>
+
+</form>
+
+@if (Model.Results.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>From</th>
+                <th>To</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Results)
+            {
+                <tr>
+                    <td>@r.FromLocation</td>
+                    <td>@r.ToLocation</td>
+                    <td>@r.RideDate</td>
+                    <td>@r.RideTime</td>
+                    <td>
+                        <a asp-action="CreateRequest"
+                           asp-route-rideId="@r.RideId"
+                           asp-route-passengerId="1"
+                           class="btn btn-success btn-sm">
+                            Request Ride
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No results found.</p>
+}

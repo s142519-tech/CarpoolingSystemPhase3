@@ -1,0 +1,11 @@
+﻿<h2>Request Ride</h2>
+
+<form asp-action="CreateRequest" method="post">
+    <input type="hidden" name="rideId" value="@ViewBag.RideId" />
+    <input type="hidden" name="passengerId" value="@ViewBag.PassengerId" />
+
+    <p>Send request for this ride?</p>
+
+    <button class="btn btn-success">Submit</button>
+    <a asp-action="Search" class="btn btn-secondary">Cancel</a>
+</form>

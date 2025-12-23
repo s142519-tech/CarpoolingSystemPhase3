@@ -1,0 +1,17 @@
+﻿@model CarpoolingSystemPhase3.Models.User
+
+<h2>Delete User</h2>
+
+<form asp-action="DeleteUser" method="post">
+    <input type="hidden" asp-for="UserId" />
+
+    <p>Are you sure you want to delete this user?</p>
+
+    <table class="table">
+        <tr><th>Full Name</th><td>@Model.FullName</td></tr>
+        <tr><th>Email</th><td>@Model.Email</td></tr>
+    </table>
+
+    <button class="btn btn-danger">Delete</button>
+    <a asp-action="Users" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,28 @@
+﻿@model List<CarpoolingSystemPhase3.Models.RideRequest>
+
+<h2>My Requests</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ride ID</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.RideId</td>
+                <td>@r.Status</td>
+                <td>
+                    <a asp-action="EditRequest" asp-route-id="@r.RequestId"
+                       class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="DeleteRequest" asp-route-id="@r.RequestId"
+                       class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,20 @@
+﻿@model CarpoolingSystemPhase3.Models.User
+
+<h2>Edit User</h2>
+
+<form asp-action="EditUser" method="post">
+    <input type="hidden" asp-for="UserId" />
+
+    <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input asp-for="FullName" class="form-control" required minlength="3" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input asp-for="Email" type="email" class="form-control" required />
+    </div>
+
+    <button class="btn btn-warning">Update</button>
+    <a asp-action="Users" class="btn btn-secondary">Cancel</a>
+</form>
